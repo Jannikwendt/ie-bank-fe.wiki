@@ -62,9 +62,9 @@ Error codes
 ### GitHub Flow
 
 ```mermaid
-graph LR
-  A[feature/*] -->|PR| M(main)
-  F[fix/*]      -->|PR| M
+ graph LR
+   A[feature/*] -->|PR| M(main)
+   F[fix/*]      -->|PR| M
 ```
 
 Developers branch off main (feature/* or fix/*).
