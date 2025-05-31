@@ -90,7 +90,7 @@ main is the only long-lived branch; releases are cut from tags.
 | `.github/workflows/be.yml`    | same as above       | Dev / UAT   | ✔              |
 | `.github/workflows/infra.yml` | same as above       | Dev / UAT   | ✔              |
 
-
+`assets/fe-bp.png`, `assets/be-bp.png`, `assets/infra-bp.png`
 
 ## 9. Test Strategy
 *Unit vs functional matrix; coverage targets*
