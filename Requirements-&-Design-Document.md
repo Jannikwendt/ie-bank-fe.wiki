@@ -14,7 +14,7 @@ Release 1 adds a Home page (root URL) and captures the customer’s **country** 
 ## 3. Non-Functional Requirements
 
 
-## 4. Data Model
+
 ## 4. Data Model
 
 ### Accounts table (after Release 1)
@@ -65,6 +65,7 @@ Error codes
 graph LR
   A[feature/*] -->|PR| M(main)
   F[fix/*]      -->|PR| M
+```
 
 Developers branch off main (feature/* or fix/*).
 
@@ -90,7 +91,6 @@ main is the only long-lived branch; releases are cut from tags.
 | `.github/workflows/be.yml`    | same as above       | Dev / UAT   | ✔              |
 | `.github/workflows/infra.yml` | same as above       | Dev / UAT   | ✔              |
 
-`assets/fe-bp.png`, `assets/be-bp.png`, `assets/infra-bp.png`
 
 ## 9. Test Strategy
 *Unit vs functional matrix; coverage targets*
