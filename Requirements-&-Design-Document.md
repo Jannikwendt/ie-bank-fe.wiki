@@ -15,7 +15,23 @@ Release 1 adds a Home page (root URL) and captures the customer’s **country** 
 
 
 ## 4. Data Model
-*ER diagram; accounts.country VARCHAR(2)*
+## 4. Data Model
+
+### Accounts table (after Release 1)
+
+| Column         | Type        | Constraints / Default      | Purpose                         |
+|----------------|-------------|----------------------------|---------------------------------|
+| id             | INTEGER     | PK, auto-increment         | Internal surrogate key          |
+| name           | VARCHAR(32) | NOT NULL                   | Account holder display name     |
+| account_number | CHAR(20)    | NOT NULL, UNIQUE           | Random 20-digit value           |
+| balance        | FLOAT       | NOT NULL, default 0        | Current balance                 |
+| currency       | CHAR(1)     | NOT NULL, default `€`      | Currency symbol                 |
+| **country**    | CHAR(2)     | NOT NULL                   | ISO-3166 code (`ES`, `DE`, …)   |
+| status         | VARCHAR(10) | NOT NULL, default Active   | Lifecycle state                 |
+| created_at     | DATETIME    | NOT NULL, default now      | Record creation timestamp       |
+
+*The SQLAlchemy model adds `country = db.Column(db.String(2), nullable=False)`; Dev DB is recreated, UAT will be provisioned clean via Bicep.*
+
 
 ## 5. API Design
 | Route | Verb | Purpose | Body/Params | Response |
