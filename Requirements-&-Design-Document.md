@@ -56,8 +56,41 @@ Error codes
 ## 7. Infrastructure & Environments
 *Dev (free) vs UAT (B1 / B1ms) table*
 
+
 ## 8. CI/CD & Branch Strategy
-*GitHub Flow diagram; branch-protection screenshot*
+
+### GitHub Flow
+
+```mermaid
+graph LR
+  A[feature/*] -->|PR| M(main)
+  F[fix/*]      -->|PR| M
+
+Developers branch off main (feature/* or fix/*).
+
+Pushes to a topic branch trigger the Dev workflow.
+
+A pull-request to main triggers the UAT workflow (build + deploy).
+
+After review (≥ 1 approval) the PR is merged to main; the merge itself redeploys UAT.
+
+main is the only long-lived branch; releases are cut from tags.
+
+| Repo          | Rule                    | Proof                              |
+| ------------- | ----------------------- | ---------------------------------- |
+| ie-bank-fe    | Require PR before merge | ![fe-rule](assets/fe-bp.png)       |
+| ie-bank-be    | Require PR + 1 approval | ![be-rule](assets/be-bp.png)       |
+| ie-bank-infra | Require PR + 1 approval | ![infra-rule](assets/infra-bp.png) |
+
+
+| Workflow file                 | Branch filter       | Environment | Manual trigger |
+| ----------------------------- | ------------------- | ----------- | -------------- |
+| `.github/workflows/fe.yml`    | `!main`             | Dev         | ✔              |
+| `.github/workflows/fe.yml`    | `main`, PR → `main` | UAT         | ✔              |
+| `.github/workflows/be.yml`    | same as above       | Dev / UAT   | ✔              |
+| `.github/workflows/infra.yml` | same as above       | Dev / UAT   | ✔              |
+
+
 
 ## 9. Test Strategy
 *Unit vs functional matrix; coverage targets*
