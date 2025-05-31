@@ -34,10 +34,21 @@ Release 1 adds a Home page (root URL) and captures the customer’s **country** 
 
 
 ## 5. API Design
-| Route | Verb | Purpose | Body/Params | Response |
-|-------|------|---------|-------------|----------|
-| /api/accounts | GET  | List accounts | – | 200 JSON[] |
-| /api/accounts | POST | Create account | { name, balance, country } | 201 JSON |
+### Accounts endpoints (v1)
+
+| Route | Verb | Purpose | Request JSON | Response → 200/201 JSON |
+|-------|------|---------|--------------|-------------------------|
+| `/api/accounts` | **GET** | List all accounts | – | `[ { id, name, account_number, balance, currency, country, status, created_at } ]` |
+| `/api/accounts` | **POST** | Create account | `{ "name": "Alice", "currency": "€", "country": "ES" }` | `{ "id": 42, "account_number": "123…", "country": "ES", … }` |
+
+*Validation rules*  
+* `country` → two-letter ISO-3166, required.  
+* `currency` → one-char symbol (`€`, `$`, `£`), required.  
+
+Error codes  
+* 400 Bad Request – missing/invalid `country` or `currency`  
+* 409 Conflict – duplicate `account_number` (extremely rare)  
+
 
 ## 6. Front-end Views
 *Wireframes for Home ? Accounts*
