@@ -1,24 +1,26 @@
 # Requirements & Design Document
 
 ## 1. Vision & Scope
-<!-- One-paragraph problem statement + high-level goals -->
+IE Bank’s account-management portal should let business analysts demo account CRUD flows on an Azure-backed UAT stack that mirrors production.  
+Release 1 adds a Home page (root URL) and captures the customer’s **country** to support regulatory reporting and marketing analytics.
 
 ## 2. Functional Requirements
-| ID | Requirement | Priority |
-|----|-------------|----------|
-| FR-1 | Home page at / opens *Accounts* view via button | Must |
-| FR-2 | country field captured when creating a bank account | Must |
+| ID   | Requirement                                                            | Priority | Acceptance Criteria                                               |
+|------|------------------------------------------------------------------------|----------|-------------------------------------------------------------------|
+| FR-1 | Root URL (`/`) shows Home page with **“Open Accounts”** button         | Must     | Clicking button routes to `/accounts` client-side, no full reload |
+| FR-2 | Account creation form includes **country** (ISO 2 code)                | Must     | POST `/api/accounts` persists `country`, GET lists it             |
+
 
 ## 3. Non-Functional Requirements
-*Performance, security, usability, �*
+
 
 ## 4. Data Model
-*ER diagram; ccounts.country VARCHAR(2)*
+*ER diagram; accounts.country VARCHAR(2)*
 
 ## 5. API Design
 | Route | Verb | Purpose | Body/Params | Response |
 |-------|------|---------|-------------|----------|
-| /api/accounts | GET  | List accounts | � | 200 JSON[] |
+| /api/accounts | GET  | List accounts | – | 200 JSON[] |
 | /api/accounts | POST | Create account | { name, balance, country } | 201 JSON |
 
 ## 6. Front-end Views
